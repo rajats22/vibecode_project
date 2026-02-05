@@ -1,0 +1,15 @@
+{
+  "test_date": "2026-02-05T18:59:39.502747",
+  "subscription": "929f2830-1c4c-463e-aec5-04b7d9fc1998",
+  "results": {},
+  "resources_created": [
+    "Resource Group: mcp-fulltest-0205185939",
+    "VM: mcp-test-vm",
+    "Disk: mcp-test-disk",
+    "Recovery Services Vault: mcpvault0205185939",
+    "Backup Vault: mcpbkpvault0205185939"
+  ],
+  "summary": {},
+  "error": "BaseBackupPolicy.__init__() got an unexpected keyword argument 'policy_rules'",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\rajats\\Documents\\claude-project\\vibecode_project\\backup_mcp\\tests\\test_full_with_resources.py\", line 199, in run_full_tests\n    disk_policy = await backup_client.create_disk_backup_policy(\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        self.test_rg_name, self.test_backup_vault_name, \"HourlyDiskPolicy\", 4, 7\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"C:\\Users\\rajats\\Documents\\claude-project\\vibecode_project\\backup_mcp\\src\\azure_clients\\backup_client.py\", line 507, in create_disk_backup_policy\n    properties=BaseBackupPolicy(\n        policy_rules=[\n    ...<36 lines>...\n        datasource_types=[\"Microsoft.Compute/disks\"],\n    )\n  File \"C:\\Users\\rajats\\AppData\\Roaming\\Python\\Python314\\site-packages\\azure\\mgmt\\dataprotection\\models\\_models.py\", line 1859, in __init__\n    super().__init__(*args, **kwargs)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\rajats\\AppData\\Roaming\\Python\\Python314\\site-packages\\azure\\mgmt\\dataprotection\\_utils\\model_base.py\", line 607, in __init__\n    raise TypeError(f\"{class_name}.__init__() got an unexpected keyword argument '{non_attr_kwargs[0]}'\")\nTypeError: BaseBackupPolicy.__init__() got an unexpected keyword argument 'policy_rules'\n"
+}

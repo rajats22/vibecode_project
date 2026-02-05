@@ -1,0 +1,15 @@
+{
+  "test_date": "2026-02-05T18:53:35.373035",
+  "subscription": "929f2830-1c4c-463e-aec5-04b7d9fc1998",
+  "results": {},
+  "resources_created": [
+    "Resource Group: mcp-fulltest-0205185335",
+    "VM: mcp-test-vm",
+    "Disk: mcp-test-disk",
+    "Recovery Services Vault: mcpvault0205185335",
+    "Backup Vault: mcpbkpvault0205185335"
+  ],
+  "summary": {},
+  "error": "'ProtectionPoliciesOperations' object has no attribute 'begin_create_or_update'",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\rajats\\Documents\\claude-project\\vibecode_project\\backup_mcp\\tests\\test_full_with_resources.py\", line 193, in run_full_tests\n    vm_policy = await backup_client.create_vm_backup_policy(\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        self.test_rg_name, self.test_vault_name, \"DailyVMPolicy\", \"02:00\", \"Daily\", 7, 4, 2\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"C:\\Users\\rajats\\Documents\\claude-project\\vibecode_project\\backup_mcp\\src\\azure_clients\\backup_client.py\", line 452, in create_vm_backup_policy\n    result = self.backup_client.protection_policies.begin_create_or_update(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'ProtectionPoliciesOperations' object has no attribute 'begin_create_or_update'. Did you mean: 'create_or_update'?\n"
+}

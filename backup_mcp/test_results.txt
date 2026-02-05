@@ -1,0 +1,22 @@
+﻿python : Traceback (most recent call last):
+At line:1 char:33
++ ... G='utf-8' ; python -c "import sys; sys.stdout.reconfigure(encoding='u ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last) 
+   ::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<string>", line 1, in <module>
+    import sys; sys.stdout.reconfigure(encoding='utf-8'); 
+exec(open('tests/test_comprehensive.py').read().replace('\u2705', 
+'[OK]').replace('\u274c', '[FAIL]').replace('\u26a0\ufe0f', 
+'[WARN]').replace('\ud83c\udf89', '[SUCCESS]').replace('\ud83d\udcdd', 
+'[NOTE]').replace('\ud83d\udcc4', '[FILE]').replace('\ud83d\udcc5', 
+'[DATE]').replace('\ud83c\udfdb', '[INFO]'))
+                                                               
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\encodings\cp1252.py", line 23, in decode
+    return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x9d in position 3496: 
+character maps to <undefined>

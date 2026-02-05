@@ -1,0 +1,13 @@
+{
+  "test_date": "2026-02-05T18:49:10.288945",
+  "subscription": "929f2830-1c4c-463e-aec5-04b7d9fc1998",
+  "results": {},
+  "resources_created": [
+    "Resource Group: mcp-fulltest-rg",
+    "VM: mcp-test-vm",
+    "Disk: mcp-test-disk"
+  ],
+  "summary": {},
+  "error": "(InvalidRestApiParameter) PublicNetworkAccess parameter is invalid. Please provide a valid PublicNetworkAccess\nCode: InvalidRestApiParameter\nMessage: PublicNetworkAccess parameter is invalid. Please provide a valid PublicNetworkAccess",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\rajats\\Documents\\claude-project\\vibecode_project\\backup_mcp\\tests\\test_full_with_resources.py\", line 156, in run_full_tests\n    rs_vault = await vault_client.create_recovery_services_vault(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        self.test_rg_name, self.test_vault_name, self.location, \"Standard\", True\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"C:\\Users\\rajats\\Documents\\claude-project\\vibecode_project\\backup_mcp\\src\\azure_clients\\vault_client.py\", line 233, in create_recovery_services_vault\n    vault = self.rs_client.vaults.begin_create_or_update(\n            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        resource_group_name,\n        ^^^^^^^^^^^^^^^^^^^^\n        vault_name,\n        ^^^^^^^^^^^\n        vault_properties,\n        ^^^^^^^^^^^^^^^^^\n    ).result()\n    ^\n  File \"C:\\Users\\rajats\\AppData\\Roaming\\Python\\Python314\\site-packages\\azure\\core\\tracing\\decorator.py\", line 119, in wrapper_use_tracer\n    return func(*args, **kwargs)\n  File \"C:\\Users\\rajats\\AppData\\Roaming\\Python\\Python314\\site-packages\\azure\\mgmt\\recoveryservices\\operations\\_operations.py\", line 1135, in begin_create_or_update\n    raw_result = self._create_or_update_initial(\n        resource_group_name=resource_group_name,\n    ...<7 lines>...\n        **kwargs\n    )\n  File \"C:\\Users\\rajats\\AppData\\Roaming\\Python\\Python314\\site-packages\\azure\\mgmt\\recoveryservices\\operations\\_operations.py\", line 992, in _create_or_update_initial\n    raise HttpResponseError(response=response, model=error, error_format=ARMErrorFormat)\nazure.core.exceptions.HttpResponseError: (InvalidRestApiParameter) PublicNetworkAccess parameter is invalid. Please provide a valid PublicNetworkAccess\nCode: InvalidRestApiParameter\nMessage: PublicNetworkAccess parameter is invalid. Please provide a valid PublicNetworkAccess\n"
+}
